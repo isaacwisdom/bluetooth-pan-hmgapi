@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.egmp.bluetoothpan"
+    android:versionCode="310"
+    android:versionName="3.1.0">
+    <uses-sdk android:minSdkVersion="19" android:targetSdkVersion="19" />
+    <uses-permission android:name="android.permission.BLUETOOTH" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Required by this head unit's KitKat Activity.finish() implementation. -->
+    <uses-permission android:name="android.permission.GET_TASKS" />
+    <application
+        android:allowBackup="false"
+        android:icon="@drawable/icon"
+        android:label="Bluetooth PAN"
+        android:theme="@android:style/Theme.Holo.NoActionBar">
+        <activity
+            android:name="org.egmp.bluetoothpan.MainActivity"
+            android:exported="true"
+            android:label="Bluetooth PAN"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <service
+            android:name="org.egmp.bluetoothpan.PanControllerService"
+            android:exported="true" />
+    </application>
+</manifest>

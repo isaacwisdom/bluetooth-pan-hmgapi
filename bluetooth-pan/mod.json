@@ -1,0 +1,37 @@
+{
+  "id": "bluetooth-pan",
+  "name": "Bluetooth PAN",
+  "version": "3.1.0",
+  "hmgapi": ">=1.1.0",
+  "repo": "https://github.com/isaacwisdom/bluetooth-pan-hmgapi",
+  "authors": [
+    "Isaac Wisdom"
+  ],
+  "license": "GPL-3.0-or-later",
+  "description": "Connects the head unit to a paired phone's internet connection through the stock Bluetooth PAN client, with manual controls, live status, guarded recovery and optional automatic reconnect.",
+  "live": true,
+  "apps": [
+    {
+      "apk": "app/BluetoothPan.apk",
+      "package": "org.egmp.bluetoothpan"
+    }
+  ],
+  "services": [
+    {
+      "name": "pan-supervisor",
+      "script": "svc/pan-supervisor.sh",
+      "user": "root",
+      "start": "android",
+      "restart": true
+    }
+  ],
+  "provides": {
+    "launcher": [
+      {
+        "package": "org.egmp.bluetoothpan",
+        "class": "org.egmp.bluetoothpan.MainActivity",
+        "title": "Bluetooth PAN"
+      }
+    ]
+  }
+}

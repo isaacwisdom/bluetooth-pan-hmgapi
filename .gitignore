@@ -1,0 +1,7 @@
+.hmgapi/
+out/
+*.key
+*.p12
+*.jks
+*.keystore
+.DS_Store
