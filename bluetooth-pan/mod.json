@@ -1,7 +1,7 @@
 {
   "id": "bluetooth-pan",
   "name": "Bluetooth PAN",
-  "version": "3.1.0",
+  "version": "3.1.1",
   "hmgapi": ">=1.1.0",
   "repo": "https://github.com/isaacwisdom/bluetooth-pan-hmgapi",
   "authors": [
@@ -30,7 +30,11 @@
       {
         "package": "org.egmp.bluetoothpan",
         "class": "org.egmp.bluetoothpan.MainActivity",
-        "title": "Bluetooth PAN"
+        "title": "Bluetooth PAN",
+        "icon": "icons/icon.png",
+        "icon_night": "icons/icon_night.png",
+        "icon_disabled": "icons/icon_disabled.png",
+        "icon_disabled_night": "icons/icon_disabled_night.png"
       }
     ]
   }

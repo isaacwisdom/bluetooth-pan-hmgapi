@@ -96,7 +96,7 @@ public final class MainActivity extends Activity {
             int height = (int) (getHeight() / drawScale);
             canvas.drawColor(Color.rgb(13, 19, 26));
 
-            text(canvas, "Bluetooth PAN v3.1.0", 36, 46, 28, Color.WHITE, true);
+            text(canvas, "Bluetooth PAN v3.1.1", 36, 46, 28, Color.WHITE, true);
 
             float top = 68;
             phoneCard.set(32, top, width * .52f, top + 86);

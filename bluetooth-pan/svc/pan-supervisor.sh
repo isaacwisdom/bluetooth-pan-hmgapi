@@ -43,7 +43,7 @@ while [ "$(getprop sys.boot_completed)" != 1 ]; do
     sleep 2
 done
 
-echo "===== Bluetooth PAN 3.1.0 HMG-API session $(date) ====="
+echo "===== Bluetooth PAN 3.1.1 HMG-API session $(date) ====="
 echo "Bluetooth PAN: supervisor started for mod $HMGAPI_MOD"
 logcat -v time -s BluetoothPanApp:I BluetoothPan:D PanService:D AndroidRuntime:E '*:S' &
 LOGCAT_PID=$!

@@ -1,5 +1,9 @@
 # Changelog
 
+## 3.1.1
+
+- Add a wireframe globe and Bluetooth launcher icon in day, night, and disabled variants.
+
 ## 3.1.0
 
 - Stable HMG-API release based on the tested 3.1.0-alpha.1 package.

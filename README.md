@@ -22,14 +22,14 @@ metadata does not artificially restrict it to that build.
 
 ## Install
 
-Copy `bluetooth-pan-3.1.0.zip` into `HMGAPI/updates/` on a USB drive, insert it
+Copy `bluetooth-pan-3.1.1.zip` into `HMGAPI/updates/` on a USB drive, insert it
 after Android starts, and install it from HMG-API's Updates screen.
 
 For an adb development install:
 
 ```sh
-adb push out/packages/bluetooth-pan-3.1.0.zip /data/local/tmp/
-adb shell 'hmgapid engine install /data/local/tmp/bluetooth-pan-3.1.0.zip'
+adb push out/packages/bluetooth-pan-3.1.1.zip /data/local/tmp/
+adb shell 'hmgapid engine install /data/local/tmp/bluetooth-pan-3.1.1.zip'
 adb shell 'hmgapid engine apply'
 ```
 
