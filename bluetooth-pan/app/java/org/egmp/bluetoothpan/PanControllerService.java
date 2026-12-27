@@ -24,7 +24,8 @@ import java.util.List;
 import java.util.Set;
 
 public final class PanControllerService extends Service {
-    private static final String TAG = "BluetoothPanApp";
+    // A separate tag keeps buffered legacy entries out of the redacted log.
+    private static final String TAG = "BluetoothPanDiag";
     private static final String PAN_PACKAGE = "com.android.bluetooth";
     private static final String PAN_SERVICE = "com.android.bluetooth.pan.PanService";
     private static final String PAN_BASELINE = "pan_component_initially_enabled";
@@ -444,7 +445,7 @@ public final class PanControllerService extends Service {
 
     private BluetoothDevice remember(BluetoothDevice d, String reason) {
         prefs.edit().putString("device", d.getAddress()).commit();
-        log("selected=" + label(d) + " reason=" + reason);
+        log("event=PHONE_SELECTED reason=" + reason);
         return d;
     }
 
@@ -480,7 +481,7 @@ public final class PanControllerService extends Service {
             Method method = profile.getClass().getMethod(name, BluetoothDevice.class);
             method.setAccessible(true);
             Object result = method.invoke(profile, d);
-            if (report) log("call=" + name + " device=" + label(d) + " result=" + result);
+            if (report) log("call=" + name + " result=" + result);
             return result;
         } catch (Throwable t) {
             log("call=" + name + " failed=" + rootMessage(t));
@@ -524,7 +525,7 @@ public final class PanControllerService extends Service {
         if (!state.equals(prefs.getString("controller_state", ""))
                 || !message.equals(prefs.getString("status", ""))) {
             prefs.edit().putString("controller_state", state).putString("status", message).commit();
-            log("ui state=" + state + " message=" + message.replace('\n', ' '));
+            log("ui state=" + state);
         }
     }
 
@@ -557,10 +558,9 @@ public final class PanControllerService extends Service {
         try { Thread.sleep(ms); } catch (InterruptedException ignored) { Thread.currentThread().interrupt(); }
     }
     private static String name(BluetoothDevice d) { return d.getName() == null ? "phone" : d.getName(); }
-    private static String label(BluetoothDevice d) { return name(d) + "(" + d.getAddress() + ")"; }
     private static String rootMessage(Throwable t) {
         while (t.getCause() != null) t = t.getCause();
-        return t.getClass().getName() + ": " + t.getMessage();
+        return t.getClass().getName();
     }
     private static void log(String value) { Log.i(TAG, value); }
 }

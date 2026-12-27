@@ -26,10 +26,11 @@ restore_component() {
 cleanup() {
     trap - 1 2 15
     echo "Bluetooth PAN: supervisor stopping"
+    # HMG-API can kill the supervisor five seconds after TERM.
+    restore_component
     am startservice -n "$APP_COMPONENT" --es command disconnect >/dev/null 2>&1
     sleep 2
     am stopservice -n "$APP_COMPONENT" >/dev/null 2>&1
-    restore_component
     if [ -n "$LOGCAT_PID" ]; then
         kill "$LOGCAT_PID" >/dev/null 2>&1
         wait "$LOGCAT_PID" >/dev/null 2>&1
@@ -43,9 +44,9 @@ while [ "$(getprop sys.boot_completed)" != 1 ]; do
     sleep 2
 done
 
-echo "===== Bluetooth PAN 3.1.1 HMG-API session $(date) ====="
+echo "===== Bluetooth PAN 3.1.2 HMG-API session $(date) ====="
 echo "Bluetooth PAN: supervisor started for mod $HMGAPI_MOD"
-logcat -v time -s BluetoothPanApp:I BluetoothPan:D PanService:D AndroidRuntime:E '*:S' &
+logcat -v time -s BluetoothPanDiag:I '*:S' &
 LOGCAT_PID=$!
 echo "Bluetooth PAN: diagnostic logcat pid=$LOGCAT_PID"
 

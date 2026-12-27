@@ -14,22 +14,21 @@ persistent service log.
 - Android 4.4 / Gen5W
 - A stock `com.android.bluetooth.pan.PanService`
 
-The current implementation has been tested on NEEV23 USA firmware 260507 with
-HMG-API 2.0.0-alpha.1. HMG-API 1.1.0 compatibility is validated by the SDK;
-on-device testing with 1.1.0 is pending. The
+Bluetooth PAN 3.1.2 release candidate 1 was tested on-car with HMG-API 2.0.0. The package also
+passed HMG-API 1.1.0 SDK validation. On-car testing with 1.1.0 is pending. The
 mod does not patch firmware files or depend on a car-specific hook map, so its
 metadata does not artificially restrict it to that build.
 
 ## Install
 
-Copy `bluetooth-pan-3.1.1.zip` into `HMGAPI/updates/` on a USB drive, insert it
+Copy `bluetooth-pan-3.1.2.zip` into `HMGAPI/updates/` on a USB drive, insert it
 after Android starts, and install it from HMG-API's Updates screen.
 
 For an adb development install:
 
 ```sh
-adb push out/packages/bluetooth-pan-3.1.1.zip /data/local/tmp/
-adb shell 'hmgapid engine install /data/local/tmp/bluetooth-pan-3.1.1.zip'
+adb push out/packages/bluetooth-pan-3.1.2.zip /data/local/tmp/
+adb shell 'hmgapid engine install /data/local/tmp/bluetooth-pan-3.1.2.zip'
 adb shell 'hmgapid engine apply'
 ```
 
@@ -42,8 +41,8 @@ Bluetooth PAN from the car's app menu, choose the phone, and press Connect.
 adb shell 'hmgapid service-log bluetooth-pan pan-supervisor'
 ```
 
-The service log includes the controller's state transitions, PAN calls,
-Bluetooth profile messages, and Android runtime failures. It is also included
+The service log includes the controller's state transitions, PAN calls, and
+exception types. It is also included
 in HMG-API's normal log collection.
 
 ## Build

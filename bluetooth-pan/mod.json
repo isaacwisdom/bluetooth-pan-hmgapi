@@ -1,7 +1,7 @@
 {
   "id": "bluetooth-pan",
   "name": "Bluetooth PAN",
-  "version": "3.1.1",
+  "version": "3.1.2",
   "hmgapi": ">=1.1.0",
   "repo": "https://github.com/isaacwisdom/bluetooth-pan-hmgapi",
   "authors": [
